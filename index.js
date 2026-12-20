@@ -39,6 +39,25 @@ app.get("/api/ofertas", (req, res) => {
     res.json(ofertas);
 });
 
+// Filtrar las ofertas por urgencia o por ciudad.
+app.get("/api/ofertas/urgentes", (req, res) => {
+    res.json(ofertas.filter(oferta => oferta.urgente));
+});
+
+app.get("/api/ofertas/ciudad/:ciudad", (req, res) => {
+    const ciudad = req.params.ciudad.trim().toLowerCase();
+    res.json(ofertas.filter(oferta => oferta.ciudad.toLowerCase() === ciudad));
+});
+
+// Consultar una oferta concreta.
+app.get("/api/ofertas/:id", (req, res) => {
+    const oferta = ofertas.find(item => String(item.id) === req.params.id);
+    if (!oferta) {
+        return res.status(404).json({ error: "Oferta no encontrada" });
+    }
+    res.json(oferta);
+});
+
 // Cargar los archivos de la carpeta public en el servidor de Express.
 app.use(express.static("public"));
 
