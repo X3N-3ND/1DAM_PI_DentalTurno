@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurnoDental · Portal de empleo</title>
+<link rel="stylesheet" href="panel.css">
+<header><div class="wrap"><strong><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#08786f"/><path fill="white" d="M20 10C8 3 6 16 11 22Q14 39 18 26Q20 19 22 26Q26 39 29 22C34 16 32 3 20 10"/></svg>Turno<span>Dental</span></strong>
+<nav><button data-page="ofertas">Ofertas</button><button data-page="ciudades">Ciudades</button><button data-page="resumen">Resumen</button></nav>
+<small><i></i><span id="estado">Conectando</span></small></div></header>
+<main class="wrap">
+<section class="hero"><b>EMPLEO DENTAL</b><h1>Encuentra tu próximo turno</h1><p>Explora sustituciones en clínicas dentales de tu zona.</p>
+<svg class="art" viewBox="0 0 390 180" aria-hidden="true">
+<defs><linearGradient id="t" x2=".8" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#f8ffff"/><stop offset="1" stop-color="#9adbd8"/></linearGradient></defs>
+<circle cx="221" cy="147" r="141" fill="#93e0ca"/><circle cx="221" cy="145" r="110" fill="#64c8b7"/>
+<ellipse cx="224" cy="157" rx="73" ry="7" fill="#40afa3"/>
+<g transform="rotate(10 220 90)"><path fill="url(#t)" d="M222 37C174 11 141 49 169 91C183 110 181 154 199 151C211 149 206 106 223 106C240 106 236 151 249 148C265 145 259 108 275 83C300 37 262 14 222 37"/><path d="M199 30Q232 43 244 37" stroke="#c6efeb" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g fill="#098478"><path id="star" d="M0 -19 Q2 -2 17 0 Q2 2 0 19 Q-2 2 -17 0Q-2 -2 0 -19" transform="translate(134 60)"/><use href="#star" x="170" y="46"/></g>
+<g fill="white"><path d="M302 27l4 14 13 4-13 4-4 14-4-14-13-4 13-4z"/><circle cx="137" cy="117" r="7"/><circle cx="333" cy="76" r="5"/></g></svg></section>
+<section id="filters"><form><label for="num">Buscar por ID</label><input id="num" type="number" min="1" required placeholder="Ej. 2"><button class="primary">Buscar</button></form>
+<select aria-label="Ciudad"><option value="">Todas las ciudades</option></select>
+<button id="urgent" aria-pressed="false">Solo urgentes</button><button id="reset">Restablecer</button></section>
+<div class="line"><h2></h2><code></code></div>
+<div id="grid" aria-live="polite"></div>
+<details><summary>Ver respuesta JSON</summary><pre></pre></details>
+<footer>TurnoDental · Proyecto Intermodular DAM · Datos de ejemplo</footer>
+</main><script src="panel.js"></script></html>

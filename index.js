@@ -39,10 +39,49 @@ app.get("/api/ofertas", (req, res) => {
     res.json(ofertas);
 });
 
+// Filtrar las ofertas por urgencia o por ciudad.
+app.get("/api/ofertas/urgentes", (req, res) => {
+    res.json(ofertas.filter(oferta => oferta.urgente));
+});
+
+app.get("/api/ofertas/ciudad/:ciudad", (req, res) => {
+    const ciudad = req.params.ciudad.trim().toLowerCase();
+    res.json(ofertas.filter(oferta => oferta.ciudad.toLowerCase() === ciudad));
+});
+
+// Consultar una oferta concreta.
+app.get("/api/ofertas/:id", (req, res) => {
+    const oferta = ofertas.find(item => String(item.id) === req.params.id);
+    if (!oferta) {
+        return res.status(404).json({ error: "Oferta no encontrada" });
+    }
+    res.json(oferta);
+});
+
+// Mostrar las ciudades disponibles sin repetir nombres.
+app.get("/api/ciudades", (req, res) => {
+    const ciudades = ofertas.map(oferta => oferta.ciudad);
+    res.json([...new Set(ciudades)]);
+});
+
+// Resumen de las vacantes disponibles.
+app.get("/api/resumen", (req, res) => {
+    const urgentes = ofertas.filter(oferta => oferta.urgente).length;
+    res.json({
+        total: ofertas.length,
+        urgentes,
+        noUrgentes: ofertas.length - urgentes
+    });
+});
+
 // Cargar los archivos de la carpeta public en el servidor de Express.
 app.use(express.static("public"));
 
-// Iniciar el servidor.
-app.listen(puerto, () => {
-    console.log(`Servidor iniciado en http://localhost:${puerto}`);
-});
+// Al importar la app en las pruebas no se ocupa el puerto 3000.
+if (require.main === module) {
+    app.listen(puerto, () => {
+        console.log(`Servidor iniciado en http://localhost:${puerto}`);
+    });
+}
+
+module.exports = app;
