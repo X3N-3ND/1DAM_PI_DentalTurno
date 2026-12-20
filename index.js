@@ -58,10 +58,30 @@ app.get("/api/ofertas/:id", (req, res) => {
     res.json(oferta);
 });
 
+// Mostrar las ciudades disponibles sin repetir nombres.
+app.get("/api/ciudades", (req, res) => {
+    const ciudades = ofertas.map(oferta => oferta.ciudad);
+    res.json([...new Set(ciudades)]);
+});
+
+// Resumen de las vacantes disponibles.
+app.get("/api/resumen", (req, res) => {
+    const urgentes = ofertas.filter(oferta => oferta.urgente).length;
+    res.json({
+        total: ofertas.length,
+        urgentes,
+        noUrgentes: ofertas.length - urgentes
+    });
+});
+
 // Cargar los archivos de la carpeta public en el servidor de Express.
 app.use(express.static("public"));
 
-// Iniciar el servidor.
-app.listen(puerto, () => {
-    console.log(`Servidor iniciado en http://localhost:${puerto}`);
-});
+// Al importar la app en las pruebas no se ocupa el puerto 3000.
+if (require.main === module) {
+    app.listen(puerto, () => {
+        console.log(`Servidor iniciado en http://localhost:${puerto}`);
+    });
+}
+
+module.exports = app;
